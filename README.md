@@ -1,5 +1,5 @@
 
-<div align="center"><img src="/image.png" width=300></div>
+<div align="center"><img src="/assets/image.png" width=300></div>
 <br>
 <p align=center>
 Howdy! 👋<br>
@@ -8,10 +8,11 @@ This is my Nano Bear prompt. You will find SillyTavern presets and the bare prom
 
 ## Preset Templates
 
-Grab whatever you need straight from the preset folders — the latest version is always the highest number.
+Grab whatever you need straight from the preset folders. Each one holds only the latest version.
 
 - **SillyTavern:** [`presets/sillytavern/`](/presets/sillytavern)
 - **Cozy:** [`presets/cozy/`](/presets/cozy)
+- **Older versions:** [`presets/archive/`](/presets/archive)
 
 ## Roleplay v2.1
  ```text
