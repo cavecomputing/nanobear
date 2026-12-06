@@ -12,8 +12,18 @@ This is my Nano Bear prompt. You will find SillyTavern presets, as well as prese
 
 Grab whatever you need straight from the preset folders. Each one holds only the latest version.
 
+- **SillyTavern (chat completion):** [`presets/sillytavern/`](/presets/sillytavern)
 - **Cozy:** [`presets/cozy/`](/presets/cozy)
 - **Older versions:** [`presets/archive/`](/presets/archive)
+
+### SillyTavern setup
+
+The SillyTavern presets build the same prompt Cozy does: one system prompt up front, with the card, persona, lorebook and memory wrapped in the same XML tags, and nothing after the chat history. Import one under **AI Response Configuration → Chat Completion Presets → Import**. A few settings live outside the preset, so check these once:
+
+- **Experimental Macro Engine** (User Settings) must be on. The presets use `{{if}}` so empty sections are left out, like Cozy does. It is on by default in recent versions, and SillyTavern offers to turn it on if it isn't.
+- **Persona Description position** should stay on *In Story String / Prompt Manager*. The preset places your persona itself.
+- **Author's Note**, if you use it: set *Insertion Frequency* to 0. The preset already puts the note in the system prompt.
+- **Summarize**, if you use it: set *Injection Position* to *None (not injected)*. The preset places the summary itself.
 
 ## Roleplay v4.0
 

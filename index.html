@@ -133,6 +133,9 @@
   }
   @media (max-width: 1180px) { .deco.wide { display: none; } }
   @media (max-width: 700px) { .deco, footer br { display: none; } }
+  /* small phones: tighter rows; below 380px every row stacks its button under the name */
+  @media (max-width: 440px) { .dlrow { gap: 10px; } .dlrow .dl { padding: 10px 16px; } }
+  @media (max-width: 380px) { .dlrow { flex-wrap: wrap; } .dlrow .name { flex-basis: 100%; } }
 </style>
 </head>
 <body>
@@ -178,7 +181,7 @@
     <article class="mode rp">
       <span class="ver sticker">v4.0</span>
       <div class="head"><h3>Roleplay</h3><img class="pic art" src="assets/roleplay.png" width="522" height="720" alt="Nano Bear doing voices with a fox hand puppet"></div>
-      <p>You play {{user}}; the model plays {{char}} and everyone else. Characters keep their own goals, argue back, only change their minds for a real reason, and only know what they've seen.</p>
+      <p>This one's for hanging out with a character. Nothing huge has to happen. You grab coffee, argue about dinner, maybe things get a little awkward. They've got their own stuff going on, so they won't just agree with everything you say. Replies are short and chatty.</p>
       <dl class="glance">
         <dt>Prompt size</dt><dd><span data-words="roleplay">310</span> words · ≈<span data-tokens="roleplay">510</span> tokens</dd>
         <dt>Reply length</dt><dd>150–250 words</dd>
@@ -189,6 +192,10 @@
           <span class="name">Cozy <small>preset · JSON</small></span>
           <a class="dl" href="presets/cozy/NanoBear%20v4.0.json" download aria-label="Download Roleplay v4.0 for Cozy">⬇&#xFE0E; Download</a>
         </div>
+        <div class="dlrow">
+          <span class="name">SillyTavern <small>preset · JSON</small></span>
+          <a class="dl" href="presets/sillytavern/NanoBear%20v4.0.json" download aria-label="Download Roleplay v4.0 for SillyTavern">⬇&#xFE0E; Download</a>
+        </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="roleplay" tabindex="0">Loading…</pre></details>
     </article>
@@ -196,7 +203,7 @@
     <article class="mode st">
       <span class="ver sticker">v4.0</span>
       <div class="head"><h3>Story</h3><img class="pic art" src="assets/story.png" width="501" height="720" alt="Nano Bear writing in a notebook"></div>
-      <p>You direct, it writes. Your input becomes stage direction and the model writes a slice-of-life scene in third person past tense, {{user}} included. Conversations wander, overlap, and don't always land.</p>
+      <p>This one's more like reading a book you're steering. You say what happens and it writes the scene, everybody's head included. It's slow on purpose. People talk past each other, nobody falls in love in three messages, and most of it is just ordinary life. Go make some tea.</p>
       <dl class="glance">
         <dt>Prompt size</dt><dd><span data-words="story">2,083</span> words · ≈<span data-tokens="story">3,240</span> tokens</dd>
         <dt>Reply length</dt><dd>800–1,200 words</dd>
@@ -206,6 +213,10 @@
         <div class="dlrow">
           <span class="name">Cozy <small>preset · JSON</small></span>
           <a class="dl" href="presets/cozy/NanoBear%20Story%20v4.0.json" download aria-label="Download Story v4.0 for Cozy">⬇&#xFE0E; Download</a>
+        </div>
+        <div class="dlrow">
+          <span class="name">SillyTavern <small>preset · JSON</small></span>
+          <a class="dl" href="presets/sillytavern/NanoBear%20Story%20v4.0.json" download aria-label="Download Story v4.0 for SillyTavern">⬇&#xFE0E; Download</a>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="story" tabindex="0">Loading…</pre></details>
