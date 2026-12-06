@@ -113,6 +113,7 @@
   .dlrow .name small { font: 700 14px var(--body); color: var(--ink-soft); }
   .dlrow .dl { flex: none; font: 700 14px var(--round); padding: 7px 14px; border-radius: 12px; background: var(--butter); color: var(--ink); text-decoration: none; rotate: 3deg; box-shadow: 0 3px 0 rgba(90,58,34,.15); transition: transform .15s; }
   .dlrow .dl:hover { transform: translateY(-2px) rotate(2deg); }
+  button.dl { border: 0; cursor: pointer; min-width: 6.4em; } /* Copy: same sticker as Download, no width jump on "Copied!" */
 
   details { margin-top: 16px; }
   details summary { cursor: pointer; font: 600 16px var(--round); list-style: none; }
@@ -193,6 +194,10 @@
           <span class="name">SillyTavern <small>chat completion preset · JSON</small></span>
           <a class="dl" href="presets/sillytavern/NanoBear%20v4.0.json" download aria-label="Download Roleplay v4.0 for SillyTavern">Download</a>
         </div>
+        <div class="dlrow">
+          <span class="name">Any app <small>plain text prompt</small></span>
+          <button class="dl" type="button" data-copy="roleplay" aria-label="Copy the Roleplay v4.0 prompt">Copy</button>
+        </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="roleplay" tabindex="0">Loading…</pre></details>
     </article>
@@ -214,6 +219,10 @@
         <div class="dlrow">
           <span class="name">SillyTavern <small>chat completion preset · JSON</small></span>
           <a class="dl" href="presets/sillytavern/NanoBear%20Story%20v4.0.json" download aria-label="Download Story v4.0 for SillyTavern">Download</a>
+        </div>
+        <div class="dlrow">
+          <span class="name">Any app <small>plain text prompt</small></span>
+          <button class="dl" type="button" data-copy="story" aria-label="Copy the Story v4.0 prompt">Copy</button>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="story" tabindex="0">Loading…</pre></details>
@@ -240,6 +249,26 @@
   const fmt = n => n.toLocaleString("en-US");
   const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+  const texts = {};
+
+  // Copy buttons: the Clipboard API where allowed, a hidden textarea where not (older Safari, plain http).
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const ta = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
+    ta.style.cssText = "position:fixed; top:0; left:0; opacity:0; font-size:16px;"; // 16px stops iOS zooming in
+    document.body.append(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  };
+  all("[data-copy]", btn => btn.addEventListener("click", async () => {
+    const text = texts[btn.dataset.copy];
+    const ok = text && await copy(text);
+    btn.textContent = ok ? "Copied!" : "Try again";
+    clearTimeout(btn._reset);
+    btn._reset = setTimeout(() => btn.textContent = "Copy", 1600);
+  }));
 
   Object.entries(SOURCES).forEach(async ([key, { file, extract }]) => {
     try {
@@ -249,6 +278,7 @@
       all(`[data-words="${key}"]`, el => el.textContent = fmt(words));
       all(`[data-tokens="${key}"]`, el => el.textContent = fmt(tokens));
       all(`[data-prompt="${key}"]`, el => el.innerHTML = esc(text).replace(/\{\{(\w+)\}\}/g, '<mark>{{$1}}</mark>'));
+      texts[key] = text;
     } catch {
       all(`[data-prompt="${key}"]`, el => el.innerHTML = `Couldn't load. Open <a href="${BASE + file}">${file}</a>.`);
     }
