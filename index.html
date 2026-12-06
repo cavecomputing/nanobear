@@ -148,7 +148,7 @@
     <div class="stage" aria-hidden="true">
       <div class="blob"></div>
       <img class="bear art" src="assets/wave.png" alt="">
-      <span class="tag t1 sticker"><span data-words="roleplay">154</span> words!</span>
+      <span class="tag t1 sticker"><span data-words="roleplay">310</span> words!</span>
       <span class="tag t2 sticker">much smol</span>
       <span class="tag t3 sticker">just a little guy</span>
     </div>
@@ -165,18 +165,17 @@
   <h2>Pick a mode</h2>
   <div class="modes">
     <article class="mode rp">
-      <span class="ver sticker">v2.1</span>
+      <span class="ver sticker">v4.0</span>
       <div class="head"><h3>Roleplay</h3><img class="pic art" src="assets/roleplay.png" alt="Nano Bear doing voices with a fox hand puppet"></div>
-      <p>You play {{user}}; the model plays {{char}} and everyone else. Characters keep their own goals, argue back, and only know what they've seen.</p>
+      <p>You play {{user}}; the model plays {{char}} and everyone else. Characters keep their own goals, argue back, only change their minds for a real reason, and only know what they've seen.</p>
       <dl class="glance">
-        <dt>Prompt size</dt><dd><span data-words="roleplay">154</span> words · ≈<span data-tokens="roleplay">270</span> tokens</dd>
-        <dt>Reply length</dt><dd>1–2 paragraphs</dd>
+        <dt>Prompt size</dt><dd><span data-words="roleplay">310</span> words · ≈<span data-tokens="roleplay">510</span> tokens</dd>
+        <dt>Reply length</dt><dd>150–250 words</dd>
       </dl>
       <div class="get">
-        <p class="label">Download Roleplay v2.1</p>
+        <p class="label">Download Roleplay v4.0</p>
         <div class="btns">
-          <a class="pill" href="presets/cozy/roleplay-v2.1.json" download>Cozy</a>
-          <a class="pill soft" href="presets/sillytavern/roleplay-v2.1-chat.json" download>SillyTavern</a>
+          <a class="pill" href="presets/cozy/roleplay-v4.0.json" download>Cozy</a>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="roleplay">Loading…</pre></details>
@@ -195,7 +194,6 @@
         <div class="btns">
           <a class="pill" href="presets/cozy/story-v4.0.json" download>Cozy</a>
         </div>
-        <small>There's no SillyTavern preset for v4.0 yet. Open “Peek at the prompt” below and paste it into SillyTavern's system prompt.</small>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="story">Loading…</pre></details>
     </article>
@@ -214,11 +212,7 @@
 (() => {
   const BASE = "presets/";
   const SOURCES = {
-    roleplay: { file: "cozy/roleplay-v2.1.json", extract: d => {
-      const sys  = d.content.match(/<system_instructions[^>]*>([\s\S]*?)<\/system_instructions>/)[1];
-      const post = d.post_history_content.match(/<post_history_instructions[^>]*>([\s\S]*?)<\/post_history_instructions>/)[1];
-      return sys.trim() + "\n\n" + post.trim();
-    }},
+    roleplay: { file: "cozy/roleplay-v4.0.json", extract: d => d.content.trim() },
     story: { file: "cozy/story-v4.0.json", extract: d => d.content.trim() },
   };
   const MAX = Number(document.documentElement.dataset.maxWords || 2500);

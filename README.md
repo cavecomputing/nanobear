@@ -12,13 +12,12 @@ This is my Nano Bear prompt. You will find SillyTavern presets, as well as prese
 
 Grab whatever you need straight from the preset folders. Each one holds only the latest version.
 
-- **SillyTavern:** [`presets/sillytavern/`](/presets/sillytavern)
 - **Cozy:** [`presets/cozy/`](/presets/cozy)
 - **Older versions:** [`presets/archive/`](/presets/archive)
 
-## Roleplay v2.1
+## Roleplay v4.0
 
-The original Nano Bear. You play {{user}}, and the model plays {{char}} and everyone else, in replies of 1-2 paragraphs.
+The original Nano Bear. You play {{user}}, and the model plays {{char}} and everyone else, in replies of about 150-250 words.
 
 ## Story v4.0
 
