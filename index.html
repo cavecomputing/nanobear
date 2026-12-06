@@ -102,11 +102,15 @@
   .glance dd { font: 600 17px var(--round); }
   .glance dt + dd ~ dt, .glance dt + dd ~ dt + dd { border-top: 1.5px dashed rgba(90,58,34,.18); }
 
-  .get { background: #fff; border-radius: 22px; padding: 18px; }
-  .get .label { font: 700 13px var(--round); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 0 0 12px; }
-  .get .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .get .pill { font-size: 16px; padding: 12px 20px; }
-  .get small { display: block; margin-top: 12px; font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+  /* downloads: one row per frontend, so more can stack under the sticker later */
+  .get { position: relative; margin-top: 30px; background: #fff; border-radius: 22px; padding: 26px 16px 16px 20px; }
+  .get .tab { position: absolute; top: -17px; left: 18px; margin: 0; background: var(--butter); color: var(--ink); font: 700 15px var(--round); padding: 6px 14px; border-radius: 12px; rotate: -3deg; box-shadow: 0 3px 0 rgba(90,58,34,.15); }
+  .dlrow { display: flex; align-items: center; gap: 16px; }
+  .dlrow + .dlrow { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed rgba(90,58,34,.18); }
+  .dlrow .name { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font: 700 22px var(--round); }
+  .dlrow .name small { font: 600 14px var(--body); color: var(--ink-soft); }
+  .dlrow .dl { flex: none; font: 700 16px var(--round); padding: 10px 20px; border-radius: 12px; background: var(--butter); color: var(--ink); text-decoration: none; rotate: 3deg; box-shadow: 0 3px 0 rgba(90,58,34,.15); transition: transform .15s; }
+  .dlrow .dl:hover { transform: translateY(-2px) rotate(2deg); }
 
   details { margin-top: 16px; }
   details summary { cursor: pointer; font: 600 16px var(--round); list-style: none; }
@@ -173,9 +177,10 @@
         <dt>Reply length</dt><dd>150–250 words</dd>
       </dl>
       <div class="get">
-        <p class="label">Download Roleplay v4.0</p>
-        <div class="btns">
-          <a class="pill" href="presets/cozy/roleplay-v4.0.json" download>Cozy</a>
+        <p class="tab">⬇ Downloads</p>
+        <div class="dlrow">
+          <span class="name">Cozy <small>preset · JSON</small></span>
+          <a class="dl" href="presets/cozy/roleplay-v4.0.json" download aria-label="Download Roleplay v4.0 for Cozy">⬇ Download</a>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="roleplay">Loading…</pre></details>
@@ -190,9 +195,10 @@
         <dt>Reply length</dt><dd>800–1,200 words</dd>
       </dl>
       <div class="get">
-        <p class="label">Download Story v4.0</p>
-        <div class="btns">
-          <a class="pill" href="presets/cozy/story-v4.0.json" download>Cozy</a>
+        <p class="tab">⬇ Downloads</p>
+        <div class="dlrow">
+          <span class="name">Cozy <small>preset · JSON</small></span>
+          <a class="dl" href="presets/cozy/story-v4.0.json" download aria-label="Download Story v4.0 for Cozy">⬇ Download</a>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="story">Loading…</pre></details>
