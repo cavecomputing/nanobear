@@ -1,5 +1,5 @@
 
-<div align="center"><img src="/assets/image.png" width=300></div>
+<div align="center"><img src="/assets/mascot.png" width=260 alt="Nano Bear"></div>
 <br>
 <p align=center>
 Howdy! 👋<br>
