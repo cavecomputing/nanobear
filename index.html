@@ -97,6 +97,7 @@
   .mode.st .pic { rotate: -5deg; }
   .mode h3 { font: 700 clamp(32px, 11vw, 40px)/1 var(--round); margin: 0; }
   .mode p { margin: 0 0 18px; }
+  .mode .aside { display: block; margin-top: 10px; font: 600 15px var(--round); color: var(--ink-soft); } /* Matt's side note under a card blurb */
   /* at-a-glance: what goes in, what comes out */
   .glance { display: grid; grid-template-columns: auto 1fr; margin: 0; background: rgba(255,255,255,.55); border-radius: 18px; padding: 4px 18px; }
   .glance dt, .glance dd { margin: 0; padding: 10px 0; }
@@ -205,7 +206,7 @@
     <article class="mode st">
       <span class="ver sticker">v4.0</span>
       <div class="head"><h3>Story</h3><img class="pic art" src="assets/story.png" width="501" height="720" alt="Nano Bear writing in a notebook"></div>
-      <p>My preferred style. Story mode is more like reading a book that you have input on. You say what happens and it writes the scene, taking into account all the other characters present. It is supposed to be slow. Nobody falls in love in three messages, and most of it is just ordinary life. Make some hot chocolate and relax.</p>
+      <p>My preferred style. Story mode is more like reading a book that you have input on. You say what happens and it writes the scene, taking into account all the other characters present. It is supposed to be slow. Nobody falls in love in three messages, and most of it is just ordinary life. Make some hot chocolate and relax.<span class="aside">I'm trying to make this one less chunky.</span></p>
       <dl class="glance">
         <dt>Prompt size</dt><dd><span data-words="story">2,083</span> words · ≈<span data-tokens="story">3,240</span> tokens</dd>
         <dt>Reply length</dt><dd>800–1,200 words</dd>
