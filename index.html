@@ -117,7 +117,8 @@
   button.dl { border: 0; cursor: pointer; min-width: 6.4em; } /* Copy: same sticker as Download, no width jump on "Copied!" */
 
   /* beta: a small, plain note under the cards for trying the next version early */
-  .beta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; width: fit-content; max-width: 100%; margin: 44px auto 0; padding: 12px 20px; border: 1.5px dashed rgba(90,58,34,.25); border-radius: 16px; font: 600 15px var(--round); color: var(--ink-soft); }
+  .beta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; width: fit-content; max-width: 100%; margin: 0; padding: 12px 20px; border: 1.5px dashed rgba(90,58,34,.25); border-radius: 16px; font: 600 15px var(--round); color: var(--ink-soft); }
+  .betas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 44px; }
   .beta b { color: var(--ink); }
   .beta .links { display: flex; gap: 12px; }
   .beta a, .beta button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(90,58,34,.35); text-underline-offset: 3px; }
@@ -236,6 +237,14 @@
       <details><summary>Peek at the prompt</summary><pre data-prompt="story" tabindex="0">Loading…</pre></details>
     </article>
   </div>
+  <div class="betas">
+  <p class="beta"><span><b>Roleplay v4.1 beta</b> · trying out some changes</span>
+    <span class="links">
+      <a href="presets/beta/cozy/NanoBear%20v4.1%20beta.json" download aria-label="Download Roleplay v4.1 beta for Cozy">Cozy</a>
+      <a href="presets/beta/sillytavern/NanoBear%20v4.1%20beta.json" download aria-label="Download Roleplay v4.1 beta for SillyTavern">SillyTavern</a>
+      <button type="button" data-copy="roleplaybeta" aria-label="Copy the Roleplay v4.1 beta prompt">Copy</button>
+    </span>
+  </p>
   <p class="beta"><span><b>Story v4.1 beta</b> · trying out some changes</span>
     <span class="links">
       <a href="presets/beta/cozy/NanoBear%20Story%20v4.1%20beta.json" download aria-label="Download Story v4.1 beta for Cozy">Cozy</a>
@@ -243,6 +252,7 @@
       <button type="button" data-copy="storybeta" aria-label="Copy the Story v4.1 beta prompt">Copy</button>
     </span>
   </p>
+  </div>
 </section>
 </main>
 
@@ -260,6 +270,7 @@
   const SOURCES = {
     roleplay: { file: "cozy/NanoBear%20v4.0.json", extract: d => d.content.trim() },
     story: { file: "cozy/NanoBear%20Story%20v4.0.json", extract: d => d.content.trim() },
+    roleplaybeta: { file: "beta/cozy/NanoBear%20v4.1%20beta.json", extract: d => d.content.trim() },
     storybeta: { file: "beta/cozy/NanoBear%20Story%20v4.1%20beta.json", extract: d => d.content.trim() },
   };
   const fmt = n => n.toLocaleString("en-US");
