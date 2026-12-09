@@ -46,11 +46,6 @@
       linear-gradient(rgba(255,160,140,.45) 50%, transparent 50%) 0 0 / 26px 26px,
       var(--cream);
   }
-  nav { display: flex; align-items: center; gap: 22px; padding: 18px 0; font: 600 17px var(--round); }
-  nav .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; font-size: 22px; }
-  nav .logo img { width: 40px; border-radius: 10px; }
-  nav a { text-decoration: none; }
-  nav a:hover { color: var(--bear); }
 
   /* die-cut sticker look: white outline + soft shadow */
   .sticker { filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 10px rgba(90,58,34,.22)); }
@@ -139,7 +134,6 @@
   @media (max-width: 820px) {
     .hero, .modes { grid-template-columns: minmax(0, 1fr); }
     .stage { width: 100%; max-width: 380px; margin: 0 auto; }
-    nav a:not(.logo) { display: none; }
     .mode .pic { width: 104px; margin-top: -70px; }
     .modes { gap: 76px; }
   }
@@ -149,14 +143,6 @@
 </head>
 <body>
 <div class="band"></div>
-<header class="wrap">
-  <nav>
-    <a class="logo" href="#"><img src="assets/image.png" width="512" height="512" alt="">Nano Bear</a>
-    <a href="#get">Get it</a>
-    <a href="https://github.com/cavecomputing/nanobear">GitHub</a>
-  </nav>
-</header>
-
 <main>
 <div class="wrap">
   <section class="hero">
@@ -264,7 +250,7 @@
   <img class="sleepy art" src="assets/sleepy.png" width="960" height="564" alt="Nano Bear asleep on a cushion">
   <p>Thanks to <a href="https://huggingface.co/MarinaraSpaghetti">Marinara</a> for help with the original <a href="https://github.com/cavecomputing/littlebear">Little Bear</a>,<br>
   and to <a href="https://github.com/Pyrxpia">Pyrxpia</a>, whose <a href="https://pyrxpia.github.io/sola-hub/">Sola</a> preset was the starting point for Story v4.0.</p>
-  <p><a href="https://github.com/cavecomputing/nanobear/tree/main/presets/archive">Older versions on GitHub</a> · <a href="LICENSE">CC BY 4.0</a></p>
+  <p><a href="https://github.com/cavecomputing/nanobear">GitHub</a> · <a href="https://github.com/cavecomputing/nanobear/tree/main/presets/archive">Older versions</a> · <a href="LICENSE">CC BY 4.0</a></p>
 </footer>
 <script>
 // Loads prompt text from the preset files and fills in word counts.
