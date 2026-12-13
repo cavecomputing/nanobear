@@ -231,16 +231,16 @@
   <div class="betas">
   <p class="beta"><span><b>Roleplay v4.1 beta</b> · trying out some changes</span>
     <span class="links">
-      <a href="presets/beta/cozy/NanoBear%20Roleplay%20v4.1%20beta.json" download aria-label="Download Roleplay v4.1 beta for Cozy">Cozy</a>
-      <a href="presets/beta/sillytavern/NanoBear%20Roleplay%20v4.1%20beta.json" download aria-label="Download Roleplay v4.1 beta for SillyTavern">SillyTavern</a>
+      <a href="presets/beta/cozy/NanoBear%20Roleplay%20v4.1.json" download aria-label="Download Roleplay v4.1 beta for Cozy">Cozy</a>
+      <a href="presets/beta/sillytavern/NanoBear%20Roleplay%20v4.1.json" download aria-label="Download Roleplay v4.1 beta for SillyTavern">SillyTavern</a>
       <button type="button" data-copy="roleplaybeta" aria-label="Copy the Roleplay v4.1 beta prompt">Copy</button>
     </span>
     <span class="credit">With ideas from <a href="https://github.com/deiomo/Writer-s-Block-Unlimited">Writer's Block Unlimited</a> by <a href="https://github.com/deiomo">deiomo</a> and <a href="https://platberlitz.github.io/">Pura's Director</a> by <a href="https://github.com/platberlitz">purachina</a></span>
   </p>
   <p class="beta"><span><b>Story v4.1 beta</b> · trying out some changes</span>
     <span class="links">
-      <a href="presets/beta/cozy/NanoBear%20Story%20v4.1%20beta.json" download aria-label="Download Story v4.1 beta for Cozy">Cozy</a>
-      <a href="presets/beta/sillytavern/NanoBear%20Story%20v4.1%20beta.json" download aria-label="Download Story v4.1 beta for SillyTavern">SillyTavern</a>
+      <a href="presets/beta/cozy/NanoBear%20Story%20v4.1.json" download aria-label="Download Story v4.1 beta for Cozy">Cozy</a>
+      <a href="presets/beta/sillytavern/NanoBear%20Story%20v4.1.json" download aria-label="Download Story v4.1 beta for SillyTavern">SillyTavern</a>
       <button type="button" data-copy="storybeta" aria-label="Copy the Story v4.1 beta prompt">Copy</button>
     </span>
     <span class="credit">With ideas from <a href="https://github.com/deiomo/Writer-s-Block-Unlimited">Writer's Block Unlimited</a> by <a href="https://github.com/deiomo">deiomo</a> and <a href="https://platberlitz.github.io/">Pura's Director</a> by <a href="https://github.com/platberlitz">purachina</a></span>
@@ -264,8 +264,8 @@
   const SOURCES = {
     roleplay: { file: "cozy/NanoBear%20v4.0.json", extract: d => d.content.trim() },
     story: { file: "cozy/NanoBear%20Story%20v4.0.json", extract: d => d.content.trim() },
-    roleplaybeta: { file: "beta/cozy/NanoBear%20Roleplay%20v4.1%20beta.json", extract: d => d.content.trim() },
-    storybeta: { file: "beta/cozy/NanoBear%20Story%20v4.1%20beta.json", extract: d => d.content.trim() },
+    roleplaybeta: { file: "beta/cozy/NanoBear%20Roleplay%20v4.1.json", extract: d => d.content.trim() },
+    storybeta: { file: "beta/cozy/NanoBear%20Story%20v4.1.json", extract: d => d.content.trim() },
   };
   const fmt = n => n.toLocaleString("en-US");
   const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
