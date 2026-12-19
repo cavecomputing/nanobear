@@ -15,10 +15,15 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/wave.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
+  @font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url(assets/fonts/fredoka-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url(assets/fonts/fredoka-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url(assets/fonts/nunito-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url(assets/fonts/nunito-latin-700-normal.woff2) format("woff2"); }
   :root {
     --cream: #fff7ea;
     --ink: #5a3a22;
@@ -33,6 +38,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.6 var(--body); }
+  html, main { overflow-x: clip; } /* margin stickers may peek past the edge without adding a sideways scroll */
   a { color: inherit; }
   img { height: auto; }
   mark { background: var(--butter); color: inherit; border-radius: 4px; padding: 0 3px; }
@@ -58,15 +64,15 @@
   .deco { position: absolute; pointer-events: none; filter: drop-shadow(0 5px 6px rgba(90,58,34,.18)); transform: rotate(var(--r, 0deg)); animation: bob 6s ease-in-out infinite; }
   .deco:nth-of-type(2n) { animation-duration: 7.5s; animation-delay: -2s; }
   @keyframes bob { 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
-  @media (prefers-reduced-motion: reduce) { .deco { animation: none; } .art, .pill, .dlrow .dl { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .deco { animation: none; } .art, .dlrow .dl { transition: none; } }
 
   /* hero */
-  .hero { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+  .hero { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 30px; }
   .hero h1 { font: 700 clamp(64px, 9vw, 112px)/.92 var(--round); margin: 0 0 22px; letter-spacing: -.01em; }
   .hero h1 span { color: var(--bear); }
   .hero p { font-size: 21px; max-width: 30ch; margin: 0 0 28px; }
-  .pill { display: inline-flex; align-items: center; gap: 10px; font: 600 18px var(--round); padding: 14px 26px; border-radius: 999px; background: var(--ink); color: var(--cream); text-decoration: none; transition: transform .15s; }
-  .pill:hover { transform: translateY(-2px) rotate(-1deg); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; font: 600 17px var(--round); padding: 0 0 2px; color: var(--ink); text-decoration: none; border-bottom: 2px dashed rgba(90,58,34,.35); }
+  .pill:hover { border-bottom-style: solid; }
 
   .stage { position: relative; aspect-ratio: 1; }
   .stage .blob { position: absolute; inset: 8%; background: var(--peach); border-radius: 58% 42% 52% 48% / 47% 55% 45% 53%; }
@@ -75,9 +81,6 @@
   .stage .t1 { top: 6%; right: 2%; background: var(--butter); transform: rotate(8deg); }
   .stage .t2 { bottom: 10%; left: 0; background: var(--sky); transform: rotate(-7deg); }
   .stage .t3 { bottom: 2%; right: 12%; background: var(--mint); transform: rotate(4deg); }
-
-  /* wavy divider */
-  .wave { height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22'%3E%3Cpath d='M0 11 Q15 0 30 11 T60 11' fill='none' stroke='%23e4c9ad' stroke-width='3'/%3E%3C/svg%3E") repeat-x center; margin: 10px 0 50px; }
 
   /* mode cards */
   h2 { font: 700 44px/1.05 var(--round); margin: 0 0 72px; text-align: center; }
@@ -92,12 +95,14 @@
   .mode.st .pic { rotate: -5deg; }
   .mode h3 { font: 700 clamp(32px, 11vw, 40px)/1 var(--round); margin: 0; }
   .mode p { margin: 0 0 18px; }
+  .mode .steer { display: block; margin-top: 6px; font: 700 16px var(--round); color: var(--ink-soft); }
   .mode .aside { display: block; margin-top: 10px; font: 600 15px var(--round); color: var(--ink-soft); } /* Matt's side note under a card blurb */
   /* at-a-glance: what goes in, what comes out */
   .glance { display: grid; grid-template-columns: auto 1fr; margin: 0; background: rgba(255,255,255,.55); border-radius: 18px; padding: 4px 18px; }
   .glance dt, .glance dd { margin: 0; padding: 10px 0; }
   .glance dt { font: 700 12px/1.9 var(--round); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); padding-right: 22px; }
   .glance dd { font: 600 17px var(--round); }
+  .glance dd.long { font: 600 16px/1.4 var(--round); }
   .glance dt:not(:first-of-type), .glance dd:not(:first-of-type) { border-top: 1.5px dashed rgba(90,58,34,.18); }
 
   /* downloads: one row per frontend, so more can stack under the sticker later */
@@ -110,6 +115,25 @@
   .dlrow .dl { flex: none; font: 700 14px var(--round); padding: 7px 14px; border-radius: 12px; background: var(--butter); color: var(--ink); text-decoration: none; rotate: 3deg; box-shadow: 0 3px 0 rgba(90,58,34,.15); transition: transform .15s; }
   .dlrow .dl:hover { transform: translateY(-2px) rotate(2deg); }
   button.dl { border: 0; cursor: pointer; min-width: 6.4em; } /* Copy: same sticker as Download, no width jump on "Copied!" */
+
+
+  /* about: the three goals, then two short notes */
+  #about { position: relative; padding-top: 92px; padding-bottom: 96px; }
+  #about h2 { margin: 0; }
+  .goalcard { position: relative; margin-top: 90px; padding: 74px 20px 30px; background: var(--butter); border-radius: 32px; }
+  .goals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .goals li { padding: 4px 26px; text-align: center; }
+  .goals li + li { border-left: 2px dashed rgba(90,58,34,.2); }
+  .goals img { display: block; height: 104px; width: auto; margin: -118px auto 12px; filter: drop-shadow(0 4px 5px rgba(90,58,34,.18)); transform: rotate(var(--r, 0deg)); transition: transform .25s; }
+  .goals li:nth-child(1) img { --r: -5deg; } .goals li:nth-child(2) img { --r: 3deg; } .goals li:nth-child(3) img { --r: -3deg; }
+  .goals li:hover img { transform: rotate(0deg) scale(1.05); }
+  .goals b { display: block; margin-bottom: 6px; font: 700 24px/1.1 var(--round); }
+  .goals span { display: block; font-size: 16.5px; line-height: 1.45; }
+  .notes { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 22px; }
+  .notes li { position: relative; padding: 30px 22px 22px; background: #fff; border-radius: 22px; font-size: 16px; line-height: 1.5; }
+  .notes .tab { position: absolute; top: -16px; left: 18px; background: var(--butter); font: 700 15px var(--round); padding: 6px 14px; border-radius: 12px; rotate: -3deg; box-shadow: 0 3px 0 rgba(90,58,34,.15); }
+  .notes li + li .tab { rotate: 2deg; }
+  .caption { max-width: 640px; margin: 26px auto 0; text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
 
   /* beta: a small, plain note under the cards for trying the next version early */
   .beta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; width: fit-content; max-width: 100%; margin: 0; padding: 12px 20px; border: 1.5px dashed rgba(90,58,34,.25); border-radius: 16px; font: 600 15px var(--round); color: var(--ink-soft); }
@@ -130,15 +154,25 @@
   footer { text-align: center; padding: 70px 24px 50px; color: var(--ink-soft); font-size: 16px; }
   footer .sleepy { display: block; width: 240px; margin: 0 auto 15px; }
   footer p { margin: 0; text-wrap: balance; }
-  footer .made { margin-top: 18px; font-size: 15px; }
-  footer .made a { color: var(--ink); font-weight: 700; text-decoration: none; }
-  footer .made a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  footer .legal { margin-top: 18px; font-size: 15px; }
 
   @media (max-width: 820px) {
     .hero, .modes { grid-template-columns: minmax(0, 1fr); }
     .stage { width: 100%; max-width: 380px; margin: 0 auto; }
     .mode .pic { width: 104px; margin-top: -70px; }
     .modes { gap: 76px; }
+  }
+  @media (max-width: 820px) {
+    .hero { padding-bottom: 14px; }
+    #about { padding-top: 86px; padding-bottom: 60px; }
+    .goalcard { margin-top: 30px; padding: 8px 14px; }
+    .goals { grid-template-columns: minmax(0, 1fr); }
+    .goals li { display: grid; grid-template-columns: 54px 1fr; column-gap: 14px; align-items: center; padding: 12px 8px; text-align: left; }
+    .goals li + li { border-left: 0; border-top: 2px dashed rgba(90,58,34,.2); }
+    .goals img { grid-row: 1 / span 2; height: 56px; margin: 0; justify-self: center; transform: none; }
+    .goals b { grid-column: 2; align-self: end; margin: 0 0 2px; font-size: 20px; }
+    .goals span { grid-column: 2; align-self: start; font-size: 15.5px; line-height: 1.4; }
+    .notes { grid-template-columns: minmax(0, 1fr); margin-top: 38px; }
   }
   @media (max-width: 1180px) { .deco.wide { display: none; } }
   @media (max-width: 700px) { .deco, footer br { display: none; } }
@@ -149,9 +183,9 @@
 <main>
 <div class="wrap">
   <section class="hero">
-    <img class="deco" src="assets/sticker-sparkle.png" width="386" height="403" alt="" style="width:54px; top:34px; left:41%; --r:12deg">
-    <img class="deco wide" src="assets/sticker-bubble.png" width="462" height="391" alt="" style="width:66px; bottom:24px; left:-96px; --r:-10deg">
-    <img class="deco wide" src="assets/sticker-toadstool.png" width="440" height="478" alt="" style="width:62px; top:48px; right:-96px; --r:10deg">
+    <img class="deco" src="assets/sticker-sparkle.png" width="386" height="403" alt="" fetchpriority="low" style="width:54px; top:34px; left:41%; --r:12deg">
+    <img class="deco wide" src="assets/sticker-bubble.png" width="462" height="391" alt="" fetchpriority="low" style="width:66px; bottom:24px; left:-96px; --r:-10deg">
+    <img class="deco wide" src="assets/sticker-toadstool.webp" width="220" height="239" alt="" fetchpriority="low" style="width:62px; top:48px; right:-96px; --r:10deg">
     <div>
       <h1>Nano <span>Bear</span></h1>
       <p>A roleplay prompt preset for <a href="https://cavecomputing.github.io/cozy">Cozy</a> and <a href="https://github.com/SillyTavern/SillyTavern">SillyTavern</a> that focuses on character driven story. Small and easy to parse. Like a hamster. Or a&nbsp;shrew.</p>
@@ -159,28 +193,44 @@
     </div>
     <div class="stage" aria-hidden="true">
       <div class="blob"></div>
-      <img class="bear art" src="assets/wave.png" width="469" height="720" alt="">
-      <span class="tag t1 sticker"><span data-words="roleplay">310</span> words!</span>
+      <img class="bear art" src="assets/wave.webp" width="469" height="720" alt="" fetchpriority="high">
+      <span class="tag t1 sticker">pocket size</span>
       <span class="tag t2 sticker">much smol</span>
       <span class="tag t3 sticker">just a little guy</span>
     </div>
   </section>
 </div>
 
-<div class="wave"></div>
+<section class="wrap" id="about">
+  <img class="deco" src="assets/sticker-honey.png" width="426" height="435" alt="" loading="lazy" decoding="async" style="width:58px; top:66px; left:calc(50% - 190px); --r:-10deg">
+  <img class="deco" src="assets/sticker-book.png" width="453" height="380" alt="" loading="lazy" decoding="async" style="width:64px; top:72px; right:calc(50% - 196px); --r:10deg">
+  <h2>About</h2>
+  <div class="goalcard">
+    <ul class="goals">
+      <li><img src="assets/icon-slice-of-life.png" width="218" height="240" alt="" loading="lazy" decoding="async"><b>Slice of life</b><span>A focus on the world and the people that live in it.</span></li>
+      <li><img src="assets/icon-consistency.png" width="192" height="240" alt="" loading="lazy" decoding="async"><b>Consistency</b><span>Details from scene to scene should stay relevant and make sense.</span></li>
+      <li><img src="assets/icon-trust-the-model.png" width="200" height="240" alt="" loading="lazy" decoding="async"><b>Trust the model</b><span>Keep directives loose and give the model space to breathe.</span></li>
+    </ul>
+  </div>
+  <ul class="notes">
+    <li><b class="tab">Token goals</b>Roleplay aims for 512 tokens and Story for 4,096. They're something to aim for, not a hard limit. A preset can run over when the extra directives offer something tangibly beneficial for the output.</li>
+    <li><b class="tab">New versions</b>A new version doesn't always mean hitting a target. Sometimes a point release just marks a shift in how the writing feels that was important enough to put a number on.</li>
+  </ul>
+  <p class="caption">Token counts are an estimate: one token for every four bytes of UTF-8 text, rounded up. That usually lands within about 10% of what common tokenizers (ChatGPT, Claude, Gemini) report.</p>
+</section>
 
 <section class="wrap" id="get">
-  <img class="deco" src="assets/sticker-heart.png" width="434" height="371" alt="" style="width:52px; top:-6px; left:calc(50% - 230px); --r:-12deg">
-  <img class="deco" src="assets/sticker-paw.png" width="467" height="403" alt="" style="width:50px; top:2px; right:calc(50% - 230px); --r:14deg">
-  <img class="deco wide" src="assets/sticker-honey.png" width="426" height="435" alt="" style="width:78px; bottom:40px; left:-100px; --r:-8deg">
-  <img class="deco wide" src="assets/sticker-book.png" width="453" height="380" alt="" style="width:80px; top:200px; right:-104px; --r:10deg">
+  <img class="deco" src="assets/sticker-heart.png" width="434" height="371" alt="" loading="lazy" decoding="async" style="width:52px; top:-6px; left:calc(50% - 230px); --r:-12deg">
+  <img class="deco" src="assets/sticker-paw.png" width="467" height="403" alt="" loading="lazy" decoding="async" style="width:50px; top:2px; right:calc(50% - 230px); --r:14deg">
   <h2>Pick a mode</h2>
   <div class="modes">
     <article class="mode rp">
       <span class="ver sticker">v4.0</span>
-      <div class="head"><h3>Roleplay</h3><img class="pic art" src="assets/roleplay.png" width="522" height="720" alt="Nano Bear doing voices with a fox hand puppet"></div>
+      <div class="head"><h3>Roleplay<small class="steer">You steer</small></h3><img class="pic art" src="assets/roleplay.webp" width="384" height="530" alt="Nano Bear doing voices with a fox hand puppet" loading="lazy" decoding="async"></div>
       <p>Roleplay mode is the standard short format style we are all familiar with. You do something, then the character does something, and the AI doesn't play your persona. Hang out, argue about dinner, maybe something awkward happens. Characters have their own thing going on, so they shouldn't just agree with everything you say. Replies are meant to be short and chatty.</p>
       <dl class="glance">
+        <dt>Ethos</dt><dd class="long">Quick back-and-forth where you steer the scene</dd>
+        <dt>Vibe</dt><dd class="long">Short, easy-to-read prompt with roleplay-centric replies</dd>
         <dt>Prompt size</dt><dd><span data-words="roleplay">310</span> words · ≈<span data-tokens="roleplay">510</span> tokens</dd>
         <dt>Reply length</dt><dd>150–250 words</dd>
       </dl>
@@ -204,9 +254,11 @@
 
     <article class="mode st">
       <span class="ver sticker">v4.0</span>
-      <div class="head"><h3>Story</h3><img class="pic art" src="assets/story.png" width="501" height="720" alt="Nano Bear writing in a notebook"></div>
+      <div class="head"><h3>Story<small class="steer">NanoBear steers</small></h3><img class="pic art" src="assets/story.webp" width="384" height="552" alt="Nano Bear writing in a notebook" loading="lazy" decoding="async"></div>
       <p>Story mode is a bit different (and a bit chunkier). It's more about directing the story. You say what happens in whatever way you like and the AI writes the scene, taking control of all characters present, including your persona! It is supposed to be slow. Nobody should fall in love in three messages, and most of it is just ordinary life. Just relax a bit. Vibe. Grab some hot chocolate.</p>
       <dl class="glance">
+        <dt>Ethos</dt><dd class="long">Relaxed novel writing that uses your input as guidance for a story</dd>
+        <dt>Vibe</dt><dd class="long">Longer, story-centric replies that flow naturally and sound human</dd>
         <dt>Prompt size</dt><dd><span data-words="story">2,083</span> words · ≈<span data-tokens="story">3,240</span> tokens</dd>
         <dt>Reply length</dt><dd>800–1,200 words</dd>
       </dl>
@@ -250,11 +302,10 @@
 </main>
 
 <footer>
-  <img class="sleepy art" src="assets/sleepy.png" width="960" height="564" alt="Nano Bear asleep on a mossy log">
+  <img class="sleepy art" src="assets/sleepy.webp" width="720" height="423" loading="lazy" decoding="async" alt="Nano Bear asleep on a mossy log">
   <p>Thanks to <a href="https://huggingface.co/MarinaraSpaghetti">Marinara</a> for help with the original <a href="https://github.com/cavecomputing/littlebear">Little Bear</a>,<br>
   and to <a href="https://github.com/Pyrxpia">Pyrxpia</a>, whose <a href="https://pyrxpia.github.io/sola-hub/">Sola</a> preset was the starting point for Story v4.0.</p>
-  <p><a href="https://github.com/cavecomputing/nanobear">GitHub</a> · <a href="https://github.com/cavecomputing/nanobear/tree/main/presets/archive">Older versions</a> · <a href="LICENSE">CC BY 4.0</a></p>
-  <p class="made">A <a href="https://cavecomputing.github.io/">cavecomputing</a> project</p>
+  <p class="legal"><a href="https://github.com/cavecomputing/nanobear">GitHub</a> · <a href="https://github.com/cavecomputing/nanobear/tree/main/presets/archive">Older versions</a> · <a href="LICENSE">CC&nbsp;BY&nbsp;4.0</a> · A&nbsp;<a href="https://cavecomputing.github.io/"><b>cavecomputing</b></a>&nbsp;project</p>
 </footer>
 <script>
 // Loads prompt text from the preset files and fills in word counts.
@@ -291,7 +342,7 @@
     btn._reset = setTimeout(() => btn.textContent = "Copy", 1600);
   }));
 
-  Object.entries(SOURCES).forEach(async ([key, { file, extract }]) => {
+  const loadPrompts = () => Object.entries(SOURCES).forEach(async ([key, { file, extract }]) => {
     try {
       const text = extract(await (await fetch(BASE + file)).json());
       const words = text.split(/\s+/).filter(Boolean).length;
@@ -304,6 +355,7 @@
       all(`[data-prompt="${key}"]`, el => el.innerHTML = `Couldn't load. Open <a href="${BASE + file}">${file}</a>.`);
     }
   });
+  document.readyState === "complete" ? loadPrompts() : addEventListener("load", loadPrompts);
 })();
 
 // Lines the two cards up: gives each card's header, blurb and stats the taller one's height when they sit side by side.
