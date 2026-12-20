@@ -135,15 +135,52 @@
   .notes li + li .tab { rotate: 2deg; }
   .caption { max-width: 640px; margin: 26px auto 0; text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
 
-  /* beta: a small, plain note under the cards for trying the next version early */
-  .beta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; width: fit-content; max-width: 100%; margin: 0; padding: 12px 20px; border: 1.5px dashed rgba(90,58,34,.25); border-radius: 16px; font: 600 15px var(--round); color: var(--ink-soft); }
-  .betas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 44px; }
-  .beta b { color: var(--ink); }
-  .beta .links { display: flex; gap: 12px; }
-  .beta .credit { flex-basis: 100%; text-align: center; font-size: 13px; font-weight: 500; }
-  .beta .credit a { color: inherit; }
-  .beta a, .beta button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(90,58,34,.35); text-underline-offset: 3px; }
-  .beta a:hover, .beta button:hover { text-decoration-color: currentColor; }
+
+
+  /* changelog: a small closed-by-default logbook under the cards */
+  #log { padding-top: 54px; }
+  .logbook { margin: 0; }
+  .logbook > summary { display: flex; align-items: center; gap: 10px; width: fit-content; margin: 0 auto; padding: 8px 20px 8px 14px; border: 1.5px dashed rgba(90,58,34,.3); border-radius: 999px; font: 600 15px var(--round); color: var(--ink-soft); transition: color .15s, border-color .15s; }
+  .logbook > summary::before, .logbook[open] > summary::before { content: none; }
+  .logbook > summary img { width: 30px; height: auto; rotate: -6deg; filter: drop-shadow(0 2px 2px rgba(90,58,34,.2)); }
+  .logbook > summary::after { content: "＋"; font-size: 15px; }
+  .logbook[open] > summary::after { content: "－"; }
+  .logbook > summary:hover, .logbook[open] > summary { color: var(--ink); border-color: rgba(90,58,34,.5); }
+  .logpanel { position: relative; margin-top: 52px; padding: 40px 30px 24px; background: #fff; border-radius: 28px; }
+  .logpanel .tab { position: absolute; top: -17px; left: 22px; margin: 0; background: var(--butter); font: 700 16px var(--round); padding: 6px 15px; border-radius: 12px; rotate: -3deg; box-shadow: 0 3px 0 rgba(90,58,34,.15); }
+  .logcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+  .logcol { border-radius: 22px; padding: 22px 22px 14px; }
+  .logcol.rp { background: color-mix(in srgb, var(--peach) 38%, #fff); }
+  .logcol.st { background: color-mix(in srgb, var(--sky) 42%, #fff); }
+  .logcol .who { margin: 0 0 18px; font: 700 24px/1 var(--round); }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 14px; border-left: 2px dashed rgba(90,58,34,.3); }
+  .timeline > li { position: relative; padding-bottom: 20px; font-size: 15.5px; line-height: 1.45; }
+  .timeline > li::before { content: ""; position: absolute; left: -26px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--ink-soft); }
+  .timeline > li.now::before { background: var(--bear); border-color: var(--bear); box-shadow: 0 0 0 4px rgba(208,138,69,.22); }
+  .timeline > li.more::before { width: 8px; height: 8px; left: -23px; top: 10px; border-width: 2px; }
+  .timeline .meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 6px; }
+  .timeline .v { font: 700 20px var(--round); }
+  .timeline time { font: 600 14px var(--round); color: var(--ink-soft); }
+  .timeline .flag { font: 700 12px var(--round); letter-spacing: .06em; text-transform: uppercase; background: var(--butter); padding: 2px 9px; border-radius: 8px; rotate: -2deg; }
+  .timeline ul { margin: 0 0 8px; padding-left: 18px; }
+  .timeline ul li { margin: 3px 0; }
+  .timeline .credit { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+  .timeline .credit a { color: inherit; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px 8px; margin-top: 8px; }
+  .chip { font: 700 13px var(--round); padding: 4px 11px; border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 2px 0 rgba(90,58,34,.15); transition: transform .15s; }
+  .chip:nth-child(odd) { rotate: -2deg; } .chip:nth-child(even) { rotate: 2deg; }
+  .chip:hover { transform: translateY(-2px); background: var(--butter); }
+  .timeline .more details { margin: 0; }
+  .timeline .more summary { font: 600 14px var(--round); color: var(--ink-soft); }
+  .timeline .more summary:hover { color: var(--ink); }
+  .oldlist { list-style: none; margin: 10px 0 0; padding: 0; }
+  .oldlist li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 0; }
+  .oldlist li + li { border-top: 1.5px dashed rgba(90,58,34,.18); }
+  .oldlist .v { flex: none; width: 3.4em; font-size: 16px; }
+  .oldlist .chips { margin: 0; }
+  .logend { margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 820px) { .logcols { grid-template-columns: minmax(0, 1fr); } .logpanel { padding: 38px 14px 18px; } .logcol { padding: 20px 16px 10px; } .oldlist li { flex-direction: column; align-items: flex-start; gap: 6px; } .oldlist .v { width: auto; } }
 
   details { margin-top: 16px; }
   details summary { cursor: pointer; font: 600 16px var(--round); list-style: none; }
@@ -225,79 +262,131 @@
   <h2>Pick a mode</h2>
   <div class="modes">
     <article class="mode rp">
-      <span class="ver sticker">v4.0</span>
+      <span class="ver sticker">v4.1</span>
       <div class="head"><h3>Roleplay<small class="steer">You steer</small></h3><img class="pic art" src="assets/roleplay.webp" width="384" height="530" alt="Nano Bear doing voices with a fox hand puppet" loading="lazy" decoding="async"></div>
       <p>Roleplay mode is the standard short format style we are all familiar with. You do something, then the character does something, and the AI doesn't play your persona. Hang out, argue about dinner, maybe something awkward happens. Characters have their own thing going on, so they shouldn't just agree with everything you say. Replies are meant to be short and chatty.</p>
       <dl class="glance">
         <dt>Ethos</dt><dd class="long">Quick back-and-forth where you steer the scene</dd>
         <dt>Vibe</dt><dd class="long">Short, easy-to-read prompt with roleplay-centric replies</dd>
-        <dt>Prompt size</dt><dd><span data-words="roleplay">310</span> words · ≈<span data-tokens="roleplay">510</span> tokens</dd>
+        <dt>Prompt size</dt><dd><span data-words="roleplay">327</span> words · ≈<span data-tokens="roleplay">490</span> tokens</dd>
         <dt>Reply length</dt><dd>150–250 words</dd>
       </dl>
       <div class="get">
         <h4 class="tab">⬇&#xFE0E; Downloads</h4>
         <div class="dlrow">
           <span class="name">Cozy <small>preset · JSON</small></span>
-          <a class="dl" href="presets/cozy/NanoBear%20v4.0.json" download aria-label="Download Roleplay v4.0 for Cozy">Download</a>
+          <a class="dl" href="presets/cozy/NanoBear%20Roleplay%20v4.1.json" download aria-label="Download Roleplay v4.1 for Cozy">Download</a>
         </div>
         <div class="dlrow">
           <span class="name">SillyTavern <small>chat completion preset · JSON</small></span>
-          <a class="dl" href="presets/sillytavern/NanoBear%20v4.0.json" download aria-label="Download Roleplay v4.0 for SillyTavern">Download</a>
+          <a class="dl" href="presets/sillytavern/NanoBear%20Roleplay%20v4.1.json" download aria-label="Download Roleplay v4.1 for SillyTavern">Download</a>
         </div>
         <div class="dlrow">
           <span class="name">Any app <small>plain text prompt</small></span>
-          <button class="dl" type="button" data-copy="roleplay" aria-label="Copy the Roleplay v4.0 prompt">Copy</button>
+          <button class="dl" type="button" data-copy="roleplay" aria-label="Copy the Roleplay v4.1 prompt">Copy</button>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="roleplay" tabindex="0">Loading…</pre></details>
     </article>
 
     <article class="mode st">
-      <span class="ver sticker">v4.0</span>
+      <span class="ver sticker">v4.1</span>
       <div class="head"><h3>Story<small class="steer">NanoBear steers</small></h3><img class="pic art" src="assets/story.webp" width="384" height="552" alt="Nano Bear writing in a notebook" loading="lazy" decoding="async"></div>
       <p>Story mode is a bit different (and a bit chunkier). It's more about directing the story. You say what happens in whatever way you like and the AI writes the scene, taking control of all characters present, including your persona! It is supposed to be slow. Nobody should fall in love in three messages, and most of it is just ordinary life. Just relax a bit. Vibe. Grab some hot chocolate.</p>
       <dl class="glance">
         <dt>Ethos</dt><dd class="long">Relaxed novel writing that uses your input as guidance for a story</dd>
         <dt>Vibe</dt><dd class="long">Longer, story-centric replies that flow naturally and sound human</dd>
-        <dt>Prompt size</dt><dd><span data-words="story">2,083</span> words · ≈<span data-tokens="story">3,240</span> tokens</dd>
+        <dt>Prompt size</dt><dd><span data-words="story">2,145</span> words · ≈<span data-tokens="story">3,260</span> tokens</dd>
         <dt>Reply length</dt><dd>800–1,200 words</dd>
       </dl>
       <div class="get">
         <h4 class="tab">⬇&#xFE0E; Downloads</h4>
         <div class="dlrow">
           <span class="name">Cozy <small>preset · JSON</small></span>
-          <a class="dl" href="presets/cozy/NanoBear%20Story%20v4.0.json" download aria-label="Download Story v4.0 for Cozy">Download</a>
+          <a class="dl" href="presets/cozy/NanoBear%20Story%20v4.1.json" download aria-label="Download Story v4.1 for Cozy">Download</a>
         </div>
         <div class="dlrow">
           <span class="name">SillyTavern <small>chat completion preset · JSON</small></span>
-          <a class="dl" href="presets/sillytavern/NanoBear%20Story%20v4.0.json" download aria-label="Download Story v4.0 for SillyTavern">Download</a>
+          <a class="dl" href="presets/sillytavern/NanoBear%20Story%20v4.1.json" download aria-label="Download Story v4.1 for SillyTavern">Download</a>
         </div>
         <div class="dlrow">
           <span class="name">Any app <small>plain text prompt</small></span>
-          <button class="dl" type="button" data-copy="story" aria-label="Copy the Story v4.0 prompt">Copy</button>
+          <button class="dl" type="button" data-copy="story" aria-label="Copy the Story v4.1 prompt">Copy</button>
         </div>
       </div>
       <details><summary>Peek at the prompt</summary><pre data-prompt="story" tabindex="0">Loading…</pre></details>
     </article>
   </div>
-  <div class="betas">
-  <p class="beta"><span><b>Roleplay v4.1 beta</b> · trying out some changes</span>
-    <span class="links">
-      <a href="presets/beta/cozy/NanoBear%20Roleplay%20v4.1.json" download aria-label="Download Roleplay v4.1 beta for Cozy">Cozy</a>
-      <a href="presets/beta/sillytavern/NanoBear%20Roleplay%20v4.1.json" download aria-label="Download Roleplay v4.1 beta for SillyTavern">SillyTavern</a>
-      <button type="button" data-copy="roleplaybeta" aria-label="Copy the Roleplay v4.1 beta prompt">Copy</button>
-    </span>
-    <span class="credit">With ideas from <a href="https://github.com/deiomo/Writer-s-Block-Unlimited">Writer's Block Unlimited</a> by <a href="https://github.com/deiomo">deiomo</a> and <a href="https://platberlitz.github.io/">Pura's Director</a> by <a href="https://github.com/platberlitz">purachina</a></span>
-  </p>
-  <p class="beta"><span><b>Story v4.1 beta</b> · trying out some changes</span>
-    <span class="links">
-      <a href="presets/beta/cozy/NanoBear%20Story%20v4.1.json" download aria-label="Download Story v4.1 beta for Cozy">Cozy</a>
-      <a href="presets/beta/sillytavern/NanoBear%20Story%20v4.1.json" download aria-label="Download Story v4.1 beta for SillyTavern">SillyTavern</a>
-      <button type="button" data-copy="storybeta" aria-label="Copy the Story v4.1 beta prompt">Copy</button>
-    </span>
-    <span class="credit">With ideas from <a href="https://github.com/deiomo/Writer-s-Block-Unlimited">Writer's Block Unlimited</a> by <a href="https://github.com/deiomo">deiomo</a>, <a href="https://platberlitz.github.io/">Pura's Director</a> by <a href="https://github.com/platberlitz">purachina</a>, and <a href="https://www.reddit.com/r/SillyTavernAI/s/cMNaWir5cL">Moon Rider</a> by <a href="https://www.reddit.com/user/biotechie73">biotechie73</a></span>
-  </p>
-  </div>
+</section>
+
+<section class="wrap" id="log">
+  <details class="logbook">
+    <summary><img src="assets/sticker-book.png" width="453" height="380" alt="" loading="lazy" decoding="async"><span>Changelog &amp; older versions</span></summary>
+    <div class="logpanel">
+      <h4 class="tab">Changelog</h4>
+      <div class="logcols">
+    <div class="logcol rp">
+      <h3 class="who">Roleplay</h3>
+      <ol class="timeline">
+        <li class="now">
+          <div class="meta"><b class="v">v4.1</b><time datetime="2026-12-19">Dec 19, 2026</time><span class="flag">latest</span></div>
+          <ul><li>Characters can be won over by a good point, and traits are tendencies rather than a script.</li><li>People open up only as far as they trust someone, and backstory comes out in pieces.</li><li>Tiredness, hurt or a few drinks change how people talk, and hard moments don't get a tidy silver lining.</li><li>Still under 512 tokens.</li></ul>
+          <p class="credit">With ideas from <a href="https://github.com/deiomo/Writer-s-Block-Unlimited">Writer's Block Unlimited</a> by <a href="https://github.com/deiomo">deiomo</a> and <a href="https://platberlitz.github.io/">Pura's Director</a> by <a href="https://github.com/platberlitz">purachina</a>.</p>
+        </li>
+        <li>
+          <div class="meta"><b class="v">v4.0</b><time datetime="2026-12-06">Dec 6, 2026</time></div>
+          <ul><li>Borrowed a few ideas from Story and folded everything into a single system prompt.</li></ul>
+          <span class="chips"><a class="chip" href="presets/archive/cozy/roleplay-v4.0.json" download>Cozy</a><a class="chip" href="presets/archive/sillytavern/roleplay-v4.0-chat.json" download>SillyTavern</a></span>
+        </li>
+        <li class="more">
+          <details>
+            <summary>10 older versions</summary>
+            <ul class="oldlist">
+<li><b class="v">v2.1</b><span class="chips"><a class="chip" href="presets/archive/cozy/roleplay-v2.1.json" download>Cozy</a><a class="chip" href="presets/archive/sillytavern/roleplay-v2.1-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v2.1-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v2.0b</b><span class="chips"><a class="chip" href="presets/archive/cozy/roleplay-v2.0b.json" download>Cozy</a><a class="chip" href="presets/archive/sillytavern/roleplay-v2.0b-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v2.0b-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v2.0a</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v2.0a-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v2.0a-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v2.0</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v2.0-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v2.0-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v1.0b</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v1.0b-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v1.0b-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v0.9b</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v0.9b-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v0.9b-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v0.9</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v0.9-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v0.9-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v0.8b</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v0.8b-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v0.8b-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v0.7</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v0.7-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v0.7-text.json" download>SillyTavern text</a></span></li>
+<li><b class="v">v0.6</b><span class="chips"><a class="chip" href="presets/archive/sillytavern/roleplay-v0.6-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/roleplay-v0.6-text.json" download>SillyTavern text</a></span></li>
+            </ul>
+          </details>
+        </li>
+      </ol>
+    </div>
+    <div class="logcol st">
+      <h3 class="who">Story</h3>
+      <ol class="timeline">
+        <li class="now">
+          <div class="meta"><b class="v">v4.1</b><time datetime="2026-12-19">Dec 19, 2026</time><span class="flag">latest</span></div>
+          <ul><li>Rewritten by hand: tighter wording, and a Genre section replaces The story.</li><li>No more “not X, but Y” phrasing, stacked negation, or understated verdicts on how much a moment mattered.</li><li>Skips filler background noise, and no echoing your lines back at you.</li></ul>
+          <p class="credit">With ideas from <a href="https://github.com/deiomo/Writer-s-Block-Unlimited">Writer's Block Unlimited</a> by <a href="https://github.com/deiomo">deiomo</a>, <a href="https://platberlitz.github.io/">Pura's Director</a> by <a href="https://github.com/platberlitz">purachina</a>, and <a href="https://www.reddit.com/r/SillyTavernAI/s/cMNaWir5cL">Moon Rider</a> by <a href="https://www.reddit.com/user/biotechie73">biotechie73</a>.</p>
+        </li>
+        <li>
+          <div class="meta"><b class="v">v4.0</b><time datetime="2026-12-06">Dec 6, 2026</time></div>
+          <ul><li>Added story rhythm, live talk and missed cues, switched to past tense, and lengthened replies to 800–1,200 words.</li></ul>
+          <span class="chips"><a class="chip" href="presets/archive/cozy/story-v4.0.json" download>Cozy</a><a class="chip" href="presets/archive/sillytavern/story-v4.0-chat.json" download>SillyTavern</a></span>
+        </li>
+        <li class="more">
+          <details>
+            <summary>4 older versions</summary>
+            <ul class="oldlist">
+<li><b class="v">v2.2</b><span class="chips"><a class="chip" href="presets/archive/cozy/story-v2.2.json" download>Cozy</a></span></li>
+<li><b class="v">v2.1</b><span class="chips"><a class="chip" href="presets/archive/cozy/story-v2.1.json" download>Cozy</a></span></li>
+<li><b class="v">v2</b><span class="chips"><a class="chip" href="presets/archive/cozy/story-v2.json" download>Cozy</a></span></li>
+<li><b class="v">v1</b><span class="chips"><a class="chip" href="presets/archive/cozy/story-v1.json" download>Cozy</a><a class="chip" href="presets/archive/sillytavern/story-v1-chat.json" download>SillyTavern chat</a><a class="chip" href="presets/archive/sillytavern/story-v1-text.json" download>SillyTavern text</a></span></li>
+            </ul>
+          </details>
+        </li>
+      </ol>
+    </div>
+      </div>
+      <p class="logend">Something from before v4? <a href="https://github.com/cavecomputing/nanobear/tree/main/presets/archive">Browse the whole archive on GitHub</a>.</p>
+    </div>
+  </details>
 </section>
 </main>
 
@@ -305,7 +394,7 @@
   <img class="sleepy art" src="assets/sleepy.webp" width="720" height="423" loading="lazy" decoding="async" alt="Nano Bear asleep on a mossy log">
   <p>Thanks to <a href="https://huggingface.co/MarinaraSpaghetti">Marinara</a> for help with the original <a href="https://github.com/cavecomputing/littlebear">Little Bear</a>,<br>
   and to <a href="https://github.com/Pyrxpia">Pyrxpia</a>, whose <a href="https://pyrxpia.github.io/sola-hub/">Sola</a> preset was the starting point for Story v4.0.</p>
-  <p class="legal"><a href="https://github.com/cavecomputing/nanobear">GitHub</a> · <a href="https://github.com/cavecomputing/nanobear/tree/main/presets/archive">Older versions</a> · <a href="LICENSE">CC&nbsp;BY&nbsp;4.0</a> · A&nbsp;<a href="https://cavecomputing.github.io/"><b>cavecomputing</b></a>&nbsp;project</p>
+  <p class="legal"><a href="https://github.com/cavecomputing/nanobear">GitHub</a> · <a href="#log" id="openlog">Older versions</a> · <a href="LICENSE">CC&nbsp;BY&nbsp;4.0</a> · A&nbsp;<a href="https://cavecomputing.github.io/"><b>cavecomputing</b></a>&nbsp;project</p>
 </footer>
 <script>
 // Loads prompt text from the preset files and fills in word counts.
@@ -313,10 +402,8 @@
 (() => {
   const BASE = "presets/";
   const SOURCES = {
-    roleplay: { file: "cozy/NanoBear%20v4.0.json", extract: d => d.content.trim() },
-    story: { file: "cozy/NanoBear%20Story%20v4.0.json", extract: d => d.content.trim() },
-    roleplaybeta: { file: "beta/cozy/NanoBear%20Roleplay%20v4.1.json", extract: d => d.content.trim() },
-    storybeta: { file: "beta/cozy/NanoBear%20Story%20v4.1.json", extract: d => d.content.trim() },
+    roleplay: { file: "cozy/NanoBear%20Roleplay%20v4.1.json", extract: d => d.content.trim() },
+    story: { file: "cozy/NanoBear%20Story%20v4.1.json", extract: d => d.content.trim() },
   };
   const fmt = n => n.toLocaleString("en-US");
   const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -371,6 +458,15 @@
   addEventListener("resize", even);
   document.fonts.ready.then(even);
   even();
+})();
+</script>
+<script>
+// "Older versions" in the footer opens the logbook before jumping to it.
+(() => {
+  const log = document.querySelector(".logbook");
+  const open = () => { log.open = true; };
+  document.getElementById("openlog").addEventListener("click", open);
+  if (location.hash === "#log") open();
 })();
 </script>
 </body>

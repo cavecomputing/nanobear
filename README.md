@@ -25,11 +25,11 @@ The SillyTavern presets build the same prompt Cozy does: one system prompt up fr
 - **Author's Note**, if you use it: set *Insertion Frequency* to 0. The preset already puts the note in the system prompt.
 - **Summarize**, if you use it: set *Injection Position* to *None (not injected)*. The preset places the summary itself.
 
-## Roleplay v4.0
+## Roleplay v4.1
 
 The original Nano Bear. You play {{user}}, and the model plays {{char}} and everyone else, in replies of about 150-250 words.
 
-## Story v4.0
+## Story v4.1
 
 Story mode is for story driven roleplay. I usually prefer to just let the LLM take over and I can read a story without having to participate. It writes better than what I can anyway...so this preset takes your input and treats it as stage direction instead of actual participation.
 
