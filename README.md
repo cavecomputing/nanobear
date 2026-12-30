@@ -18,29 +18,7 @@ Grab whatever you need straight from the preset folders. Each one holds only the
 - **Cozy:** [`presets/cozy/`](/presets/cozy)
 - **Older versions:** [`presets/archive/`](/presets/archive)
 
-### SillyTavern setup
-
-The SillyTavern presets build the same prompt Cozy does: one system prompt up front, with the card, persona, lorebook and memory wrapped in the same XML tags, and nothing after the chat history. Import one under **AI Response Configuration → Chat Completion Presets → Import**. A few settings live outside the preset, so check these once:
-
-- **Experimental Macro Engine** (User Settings) must be on. The presets use `{{if}}` so empty sections are left out, like Cozy does. It is on by default in recent versions, and SillyTavern offers to turn it on if it isn't.
-- **Persona Description position** should stay on *In Story String / Prompt Manager*. The preset places your persona itself.
-- **Author's Note**, if you use it: set *Insertion Frequency* to 0. The preset already puts the note in the system prompt.
-- **Summarize**, if you use it: set *Injection Position* to *None (not injected)*. The preset places the summary itself.
-
-### Lumiverse setup
-
-In the **Loom** preset editor choose **Import** and pick the file. Lumiverse reads it with its SillyTavern importer, so it asks for nothing special. Two differences from SillyTavern:
-
-- Sampler settings (temperature, top-p, reply length) are not imported. Set them in Lumiverse. The SillyTavern file uses temperature 1, top-p 0.95, min-p 0.05 and a 1,024 (Roleplay) or 3,072 (Story) token reply.
-- Your **Author's Note** still works, but Lumiverse adds it itself as plain text, so it has no `<author_note>` tag. The chat summary comes from Loom's summary. Lorebook entries are probably sent without a `<world_info>` tag (not tested).
-
-### RisuAI setup
-
-In RisuAI's preset list, choose **Import** and pick the file. A few things differ because RisuAI builds its prompt in its own way:
-
-- Selecting the preset also switches the model to RisuAI's default (Gemini). Pick your model afterwards.
-- The description item also carries the personality and scenario, under RisuAI's own labels, inside `<character>`. There is no separate `<world_info>` tag.
-- Example dialogue is sent by RisuAI as real chat turns, so it has no `<example_dialogue>` tag. The memory and Author's Note items get their own `<story_so_far>` and `<author_note>` tags.
+<sub>Having problems importing or using? See <a href="docs/troubleshooting.md">troubleshooting</a>.</sub>
 
 ## How the files are made
 
