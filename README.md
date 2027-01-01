@@ -3,7 +3,7 @@
 <br>
 <p align=center>
 Howdy! 👋<br>
-This is my Nano Bear prompt. You will find presets for SillyTavern, Lumiverse and RisuAI, as well as presets for my Cozy frontend (here for reference). The primary goal of nanobear is to remain small and compact. Like a hamster. Or a shrew.
+This is my Nano Bear prompt. You will find presets for SillyTavern, Lumiverse and RisuAI, as well as presets for my Nanook frontend (here for reference). The primary goal of nanobear is to remain small and compact. Like a hamster. Or a shrew.
 </p>
 
 <p align=center><b><a href="https://cavecomputing.github.io/nanobear/">🐻 Visit the Nano Bear site</a></b><br>Downloads and the full text of each prompt.</p>
@@ -15,7 +15,7 @@ Grab whatever you need straight from the preset folders. Each one holds only the
 - **SillyTavern (chat completion):** [`presets/sillytavern/`](/presets/sillytavern)
 - **Lumiverse:** [`presets/lumiverse/`](/presets/lumiverse)
 - **RisuAI:** [`presets/risuai/`](/presets/risuai)
-- **Cozy:** [`presets/cozy/`](/presets/cozy)
+- **Nanook:** [`presets/cozy/`](/presets/cozy)
 - **Older versions:** [`presets/archive/`](/presets/archive)
 
 <sub>Having problems importing or using? See <a href="docs/troubleshooting.md">troubleshooting</a>.</sub>

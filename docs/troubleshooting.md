@@ -5,7 +5,7 @@ Find your app below. Every app has its own file, so start by checking you downlo
 - [SillyTavern](#sillytavern)
 - [Lumiverse](#lumiverse)
 - [RisuAI](#risuai)
-- [Cozy](#cozy)
+- [Nanook](#nanook)
 
 ## SillyTavern
 
@@ -41,11 +41,13 @@ The summary comes from Loom's summary. Lorebook entries are probably sent withou
 | Your character or persona is missing from the prompt | Check that you imported the RisuAI file and not the SillyTavern one. |
 | There's no `<world_info>` or `<example_dialogue>` tag | That's expected. RisuAI puts personality and scenario inside `<character>` under its own labels, and sends example dialogue as real chat turns. |
 
-## Cozy
+## Nanook
 
-**To import:** open **Settings → Prompt**, click **Import/export** (the two arrows), then **Import from JSON…** and pick the file. Cozy already comes with NanoBear, so you only need this for a version it doesn't have yet.
+Nanook was called Cozy before v2.0.0.
+
+**To import:** open **Settings → Prompt**, click the **…** button at the right end of the title line, then **Import**, and pick the file. Nanook already comes with NanoBear, so you only need this for a version it doesn't have yet.
 
 | Problem | Fix |
 | --- | --- |
-| The preset is called `Imported Prompt` | The file has no name inside it. Click **Rename** (the pencil), type the name (`NanoBear Story`), and put the number (`4.1`) in the **Version** box. |
-| It says `A prompt named "Imported Prompt" already exists` | Rename the one you imported before, then import again. |
+| A Story preset came in as **Roleplay** | Set **Preset type**, under the editor, to **Story**. |
+| It says a prompt with that name already exists | Nanook names a preset after its file. Rename the file, or the preset you imported before, then import again. |
