@@ -10,7 +10,7 @@
     "openai_max_context": 32768,
     "max_context_unlocked": false,
     "openai_max_tokens": 3072,
-    "names_behavior": 0,
+    "names_behavior": -1,
     "send_if_empty": "",
     "impersonation_prompt": "[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Don't write as {{char}} or system. Don't describe actions of {{char}}.]",
     "new_chat_prompt": "",
@@ -33,24 +33,10 @@
             "forbid_overrides": true
         },
         {
-            "identifier": "nanobearCharacter",
-            "name": "<character>",
+            "identifier": "nanobearCharacters",
+            "name": "<characters>",
             "role": "system",
-            "content": "{{#if description}}\n<character note=\"Who {{char}} is: background, looks and personality.\">\n{{description}}{{#if personality}}\n\n{{personality}}{{/if}}{{#if mesExamplesRaw}}\n\n<example_dialogue note=\"How {{char}} talks and acts. A style reference, not events in this story.\">\n{{mesExamplesRaw}}\n</example_dialogue>{{/if}}\n</character>{{/if}}",
-            "system_prompt": false,
-            "marker": false,
-            "enabled": true,
-            "injection_position": 0,
-            "injection_depth": 4,
-            "injection_order": 100,
-            "injection_trigger": [],
-            "forbid_overrides": false
-        },
-        {
-            "identifier": "nanobearUser",
-            "name": "<user>",
-            "role": "system",
-            "content": "{{#if persona}}\n<user note=\"{{user}}, the character the user plays.\">\n{{persona}}\n</user>{{/if}}",
+            "content": "{{#if {{description}}{{persona}}}}\n<characters note=\"The characters in this story: background, looks and personality.\">{{#if description}}\n<character name=\"{{char}}\">\n{{description}}{{#if personality}}\n\n{{personality}}{{/if}}{{#if mesExamplesRaw}}\n\n<example_dialogue note=\"How {{char}} talks and acts. A style reference, not events in this story.\">\n{{mesExamplesRaw}}\n</example_dialogue>{{/if}}\n</character>{{/if}}{{#if persona}}{{#if description}}\n{{/if}}\n<character name=\"{{user}}\">\n{{persona}}\n</character>{{/if}}\n</characters>{{/if}}",
             "system_prompt": false,
             "marker": false,
             "enabled": true,
@@ -169,11 +155,7 @@
                     "enabled": true
                 },
                 {
-                    "identifier": "nanobearCharacter",
-                    "enabled": true
-                },
-                {
-                    "identifier": "nanobearUser",
+                    "identifier": "nanobearCharacters",
                     "enabled": true
                 },
                 {
@@ -238,11 +220,7 @@
                     "enabled": true
                 },
                 {
-                    "identifier": "nanobearCharacter",
-                    "enabled": true
-                },
-                {
-                    "identifier": "nanobearUser",
+                    "identifier": "nanobearCharacters",
                     "enabled": true
                 },
                 {

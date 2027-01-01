@@ -80,7 +80,7 @@ const full: Card = {
 for (const file of files) {
   describe(file, () => {
     // The prompt text as the model should receive it: {{user}} and {{char}} filled in.
-    const cozy = (JSON.parse(readFileSync(join(ROOT, "presets/cozy", file), "utf8")).content as string)
+    const source = (JSON.parse(readFileSync(join(ROOT, "presets/nanook", file), "utf8")).content as string)
       .replaceAll("{{user}}", "Jo").replaceAll("{{char}}", "Mira");
 
     test("Lumiverse recognises the file as a SillyTavern-format preset and imports it", () => {
@@ -97,7 +97,7 @@ for (const file of files) {
       const text = await assemble(file, full);
       const order = [
         '<system_instructions status="enabled"',
-        cozy.slice(0, 60),
+        source.slice(0, 60),
         "</system_instructions>",
         '<character note="Who Mira is: background, looks and personality.">',
         "Mira runs the lighthouse.",
@@ -125,7 +125,7 @@ for (const file of files) {
         expect(found, `missing or out of order: ${piece}\n\n${text}`).toBeGreaterThanOrEqual(0);
         at = found;
       }
-      expect(text).toContain(cozy); // the prompt text itself arrives untouched
+      expect(text).toContain(source); // the prompt text itself arrives untouched
       expect(text).not.toMatch(/\{\{|\}\}|#if|::/);
     });
 

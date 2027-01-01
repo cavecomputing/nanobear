@@ -18,7 +18,7 @@ WORK="${WORK:-$(mktemp -d)}"
 TARGET="${1:-all}"
 export NANOBEAR_ROOT="$ROOT"
 
-python3 "$ROOT/scripts/build.py" --check   # the files being tested must match the Cozy source
+python3 "$ROOT/scripts/build.py" --check   # the files being tested must match the Nanook source
 
 fetch() { # name url
   if [ -d "$WORK/$1/.git" ]; then git -C "$WORK/$1" pull -q --ff-only; else git clone -q --depth 1 "$2" "$WORK/$1"; fi

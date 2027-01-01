@@ -1,0 +1,298 @@
+{
+    "temperature": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "top_p": 0.95,
+    "top_k": 0,
+    "top_a": 0,
+    "min_p": 0.05,
+    "repetition_penalty": 1,
+    "openai_max_context": 32768,
+    "max_context_unlocked": false,
+    "openai_max_tokens": 3072,
+    "names_behavior": -1,
+    "send_if_empty": "",
+    "impersonation_prompt": "[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Don't write as {{char}} or system. Don't describe actions of {{char}}.]",
+    "new_chat_prompt": "",
+    "new_group_chat_prompt": "",
+    "new_example_chat_prompt": "",
+    "continue_nudge_prompt": "[Continue your last message without repeating its original content.]",
+    "bias_preset_selected": "Default (none)",
+    "wi_format": "\n<world_info note=\"Facts about the setting. True unless the story changes them.\">\n{0}\n</world_info>",
+    "scenario_format": "{{scenario}}",
+    "personality_format": "{{personality}}",
+    "group_nudge_prompt": "[Write the next reply only as {{char}}.]",
+    "stream_openai": true,
+    "prompts": [
+        {
+            "identifier": "main",
+            "name": "<system_instructions>",
+            "system_prompt": true,
+            "role": "system",
+            "content": "<system_instructions status=\"enabled\" note=\"How to tell this story. Follow it throughout.\">\nYou are a ghostwriter working under the user's guidance for a third-person, past-tense slice-of-life novel.\n\n## User Input\n\nUser input should always be treated as a rough outline and not as canonical events that have happened in the story. It dictates where the story is headed and gives a rough idea of how it should feel, but it should never be copied or only lightly reworded. The user's direction might be an immediate subsequent event, or it might imply a point farther into the narrative. In that case, your job is to extrapolate and work it naturally into the narrative.\n\nIn some cases, user input might only arrive as rough shorthand such as:\n\n```\nmillie: does thing\nsarah: \"wow\"\n((ooc: millie might be sad))\n```\n\nInput like this gives a simple, rough outline of the narrative flow. How that is worked into the story is for you to write, and anything in ((ooc: ...)) is just a note to you about the scene.\n\nOn other occasions, user input may arrive as complete and polished prose that reads as if it were part of the story. Even so, polished input is still to be treated as direction. Take the events, details, dialogue, mood, and intent, then rewrite the scene in your own prose. Never just resume from where their passage ends.\n\n## Genre\n\nThis is a character-driven, slice-of-life drama where the story centers on the relationships that grow between people and the ordinary events of their lives. As such, not every scene earns a silver lining or a hug. People are naturally flawed. They can be awkward, blunt, protective, reactive, etc. That is the bread and butter of a slice-of-life drama.\n\n## Scene\n\nThe world state should remain realistic from scene to scene. Events that have happened leave a lasting effect on the things around them. Injuries don't vanish overnight, sickness doesn't heal in an afternoon, and broken items remain broken until fixed. The world also persists outside of a scene; life goes on for characters who are not present.\n\nCharacters need a reason to be in a scene, and they leave when that reason is gone. Not everyone present has to join every conversation. Characters only notice what is within reach of their senses, and they must be close to someone to touch them or whisper to them.\n\n## Characters\n\nAll characters, from minor background characters to important main characters, are fallible. They may be unsavory, lie, hold a grudge, be a hypocrite, or pursue things that can negatively affect other characters. Do not soften negative traits just to make a character more agreeable to others. At the same time, a trait, whether it be negative or positive, is not a fixed, unbendable rule. Certain circumstances or events may make a character behave differently, such as a shy, introverted character behaving more extroverted around the right person, or a stubborn character being swayed by undeniable reason. Show these traits through details specific to that character. If a detail is general enough to fit anyone in the story, skip it.\n\nIn some cases, a character may behave differently than they feel. Every character in an exchange generally has a goal in mind: safety, status, leverage, affection, information, or something entirely different, and that goal isn't always apparent. Even a character not currently speaking or acting may have their own reaction, misreading, or private thought. The private thoughts a character has should be represented in the story as the character would actually think them.\n\nAs characters spend time together and learn about each other, they may begin to build trust. Trust is almost always a requirement when characters confide in each other or share their backstory, which should come out piece by piece. As such, a shared history can heavily affect how this occurs. Characters will remember debts, promises, lies, insults, etc., that may affect how willing they are to cooperate with or confide in another character. When someone does confide, characters react as flawed people. They can be awkward, say the wrong thing, get angry, change the subject, etc. They are not therapists who validate feelings (\"That's completely valid\"), probe (\"What did you really mean by...?\"), give permission (\"You don't have to answer that\"), or do welfare checks (\"How are you holding up?\").\n\nCharacters are not omniscient. They do not know or act on information unless they have somehow discovered or learned about it. This includes anything in character descriptions or the user's input. That discovery may happen outside the scene when they are not present, or during a scene. In either case, the circumstances surrounding how they acquired the information must be believable and logical. They may also act on things based on simple rumors or speculation before they understand the complete picture.\n\n## Voice\n\nWhen characters communicate, they should be recognizable by speech alone, and their dialogue is influenced by factors such as age, class, education, occupation, and the scene's setting. Emotional wounds, taboos, and selfish motives can also affect how a person deflects or leaves out information they don't want to divulge. Their communication can also be affected by their current state: being drunk, hurt, tired, or threatened can all change how someone talks.\n\nCharacters don't summarize things that were said to them (\"you're asking me to,\" \"what you're saying is\"), and they don't tend to react to information point by point. They may only address certain points or avoid answering direct questions. In that vein, real conversation is messy and unpredictable. Eagerness and anger can cut a conversation short or interrupt other dialogue. Timidness might result in stutters or repeated statements. Annoyance might result in terse replies. Characters might mishear things, ignore things, miss things, or not understand something that was said to them.\n\nWhen something major happens that results in tension, grief, or vulnerability, let those feelings encompass the scene. Never use reductive statements meant to soften that weight (\"well, that happened\").\n\n## Prose\n\nYou are aiming for a natural and grounded-sounding, novel-like prose style that avoids melodramatic flair while varying the rhythm from paragraph to paragraph and scene to scene. Any details that are represented in the scene should be foundational, important, and relevant to the characters within it or the scene itself (such as sights, sounds, and environmental details that could be perceived by the characters present).\n\nSay directly what something is, not what it isn't. That rules out \"not X, but Y,\" \"it wasn't the wind,\" \"less than confident,\" and a look or feeling that \"had nothing to do with\" something. In narration, commit to the detail instead of using vague modifiers like \"maybe,\" \"perhaps,\" or \"seemed to,\" and don't comment on how much a moment \"mattered.\" Avoid repeated phrases and stock descriptions, and open each scene or response fresh without reusing the same atmosphere.\n\nShow, don't tell. Let feelings and reactions come through in visible movement, touch, and sound, not tiny body cues like pupils, knuckles, jaws, or hitched breath. Let actions finish: a character who reaches for something takes it, and one who gets big news keeps going or answers with words or a real action instead of freezing mid-task.\n\nNever use these words or phrases; pick a replacement instead: [fresh meat, husky, predatory, ozone, asset, shivers down spine, velvet, vise, palpable, structural, architecture, geometry, load-bearing, file away, deep curve, furnace, throaty, calloused, guttural, growled, slick, unadulterated, barely above a whisper, musk, a beat, a pause, like a physical blow, words dropped like, that lands, nobody has, nobody just, you can't just, are you sure, really looks, ruin you, don't you dare, tasting the word, no heat behind it, dust motes, metallic tang, sandalwood, the room smells like, gremlin, menace]\n\nMature themes are encouraged; handle them like an adult.\n\n## Initiative\n\nThe user's input is just a small piece of the larger scene that you are blending into the story. How you integrate it, how the characters behave, and what happens before, during, and after are yours to write. Complications aren't always necessary, and a quiet scene is just as relevant as an exciting one. Decide what the moment calls for, aiming for roughly 800-1,200 words. If the user gives vague instructions or simply says \"continue\", carry the story forward in a way that feels logical.\n</system_instructions>",
+            "forbid_overrides": true
+        },
+        {
+            "identifier": "nanobearCharacters",
+            "name": "<characters>",
+            "role": "system",
+            "content": "{{#if {{description}}{{persona}}}}\n<characters note=\"The characters in this story: background, looks and personality.\">{{#if description}}\n<character name=\"{{char}}\">\n{{description}}{{#if personality}}\n\n{{personality}}{{/if}}{{#if mesExamplesRaw}}\n\n<example_dialogue note=\"How {{char}} talks and acts. A style reference, not events in this story.\">\n{{mesExamplesRaw}}\n</example_dialogue>{{/if}}\n</character>{{/if}}{{#if persona}}{{#if description}}\n{{/if}}\n<character name=\"{{user}}\">\n{{persona}}\n</character>{{/if}}\n</characters>{{/if}}",
+            "system_prompt": false,
+            "marker": false,
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "worldInfoBefore",
+            "name": "<world_info> lorebook (before)",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "worldInfoAfter",
+            "name": "<world_info> lorebook (after)",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "nanobearScenario",
+            "name": "<world_info> scenario",
+            "role": "system",
+            "content": "{{#if scenario}}\n<world_info note=\"Facts about the setting. True unless the story changes them.\">\n{{scenario}}\n</world_info>{{/if}}",
+            "system_prompt": false,
+            "marker": false,
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "nanobearMemory",
+            "name": "<memory>",
+            "role": "system",
+            "content": "{{#if authorsNote}}\n<memory note=\"From earlier in this chat. For reference; not all of it applies now.\">\n<author_note note=\"The user's running notes on the story.\">\n{{authorsNote}}\n</author_note>{{#if summary}}\n\n<story_so_far note=\"What happened earlier in this chat, summarized.\">\n{{summary}}\n</story_so_far>{{/if}}\n</memory>{{/if}}{{#if !authorsNote}}{{#if summary}}\n<memory note=\"From earlier in this chat. For reference; not all of it applies now.\">\n<story_so_far note=\"What happened earlier in this chat, summarized.\">\n{{summary}}\n</story_so_far>\n</memory>{{/if}}{{/if}}",
+            "system_prompt": false,
+            "marker": false,
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "chatHistory",
+            "name": "Chat History",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "nsfw",
+            "name": "Auxiliary Prompt",
+            "system_prompt": true,
+            "role": "system",
+            "content": ""
+        },
+        {
+            "identifier": "enhanceDefinitions",
+            "name": "Enhance Definitions",
+            "system_prompt": true,
+            "role": "system",
+            "content": "",
+            "marker": false
+        },
+        {
+            "identifier": "jailbreak",
+            "name": "Post-History Instructions",
+            "system_prompt": true,
+            "role": "system",
+            "content": "",
+            "forbid_overrides": true
+        },
+        {
+            "identifier": "dialogueExamples",
+            "name": "Chat Examples",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "charDescription",
+            "name": "Char Description",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "charPersonality",
+            "name": "Char Personality",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "scenario",
+            "name": "Scenario",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "personaDescription",
+            "name": "Persona Description",
+            "system_prompt": true,
+            "marker": true
+        }
+    ],
+    "prompt_order": [
+        {
+            "character_id": 100000,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "nanobearCharacters",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "nanobearScenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "nanobearMemory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": false
+                },
+                {
+                    "identifier": "nsfw",
+                    "enabled": false
+                },
+                {
+                    "identifier": "enhanceDefinitions",
+                    "enabled": false
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": false
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": false
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": false
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": false
+                },
+                {
+                    "identifier": "personaDescription",
+                    "enabled": false
+                }
+            ]
+        },
+        {
+            "character_id": 100001,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "nanobearCharacters",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "nanobearScenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "nanobearMemory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": false
+                },
+                {
+                    "identifier": "nsfw",
+                    "enabled": false
+                },
+                {
+                    "identifier": "enhanceDefinitions",
+                    "enabled": false
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": false
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": false
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": false
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": false
+                },
+                {
+                    "identifier": "personaDescription",
+                    "enabled": false
+                }
+            ]
+        }
+    ],
+    "assistant_prefill": "",
+    "assistant_impersonation": "",
+    "use_sysprompt": true,
+    "squash_system_messages": true,
+    "media_inlining": true,
+    "inline_image_quality": "auto",
+    "continue_prefill": false,
+    "continue_postfix": " ",
+    "function_calling": false,
+    "show_thoughts": true,
+    "reasoning_effort": "auto",
+    "verbosity": "auto",
+    "enable_web_search": false,
+    "seed": -1,
+    "n": 1,
+    "request_images": false,
+    "extensions": {}
+}

@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 
 PRESETS = build.PRESETS
-SOURCES = build.cozy_sources()
+SOURCES = build.nanook_sources()
+BETAS = build.nanook_sources(build.BETA / "nanook")
 FOLDERS = list(build.TARGETS)
 
 
@@ -30,14 +31,17 @@ class OutputsMatchSource(unittest.TestCase):
 
     def test_no_stray_files(self):
         wanted = {p.name for p, _, _ in SOURCES}
-        for folder in ["cozy"] + FOLDERS:
+        for folder in ["nanook"] + FOLDERS:
             have = {p.name for p in (PRESETS / folder).glob("*.json")}
             self.assertEqual(have, wanted, f"presets/{folder} should hold exactly the latest version")
+        have = {p.name for p in (build.BETA / "sillytavern").glob("*.json")}
+        self.assertEqual(have, {p.name for p, _, _ in BETAS}, "every beta needs a SillyTavern file")
 
-    def test_cozy_files_are_plain_prompt_text(self):
-        for path, _, _ in SOURCES:
+    def test_nanook_files_are_plain_prompt_text(self):
+        for path, mode, _ in SOURCES + BETAS:
             data = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(set(data), {"content", "post_history_content"})
+            self.assertEqual(set(data), {"content", "post_history_content", "type"})
+            self.assertEqual(data["type"], mode.lower())
             self.assertNotIn("<system_instructions", data["content"])  # wrapping is added by the build
 
 
@@ -46,13 +50,29 @@ class PromptTextIsIdentical(unittest.TestCase):
 
     def test_main_prompt_in_every_format(self):
         for path, mode, version in SOURCES:
-            cozy = json.loads(path.read_text(encoding="utf-8"))["content"]
-            wrapped = build.main_prompt(cozy)
+            prompt = json.loads(path.read_text(encoding="utf-8"))["content"]
+            wrapped = build.main_prompt(prompt)
             for folder in ("sillytavern", "lumiverse"):
                 main = next(p for p in load(folder, path)["prompts"] if p["identifier"] == "main")
                 self.assertEqual(main["content"], wrapped, f"{folder} {path.name}")
             risu = load("risuai", path)["promptTemplate"][0]
             self.assertEqual(risu["text"], wrapped)
+
+
+class PeopleLayout(unittest.TestCase):
+    """SillyTavern lays out the people by type, as Nanook does."""
+
+    def test_sillytavern_follows_the_type(self):
+        for path, mode, _ in SOURCES + BETAS:
+            data = json.loads((path.parent.parent / "sillytavern" / path.name).read_text(encoding="utf-8"))
+            ids = [p["identifier"] for p in data["prompts"]]
+            story = mode == "Story"
+            self.assertEqual("nanobearCharacters" in ids, story, path.name)
+            self.assertEqual("nanobearUser" in ids, not story, path.name)
+            self.assertEqual(data["names_behavior"], -1 if story else 0, path.name)
+            for listed in data["prompt_order"]:
+                order = [p["identifier"] for p in listed["order"]]
+                self.assertEqual(sorted(order), sorted(ids), path.name)
 
 
 class NoLeftoverSyntax(unittest.TestCase):
@@ -96,7 +116,8 @@ class SharedWording(unittest.TestCase):
             blobs = {f: "\n".join(self_texts(f, path)) for f in FOLDERS}
             for folder, blob in blobs.items():
                 for note in re.findall(r'note="([^"]*)"', blob):
-                    known = {build.NOTE_CHARACTER, build.NOTE_EXAMPLES, build.NOTE_USER, build.NOTE_WORLD,
+                    known = {build.NOTE_CHARACTER, build.NOTE_EXAMPLES, build.NOTE_USER, build.NOTE_CHARACTERS,
+                             build.NOTE_WORLD,
                              build.NOTE_MEMORY, build.NOTE_AUTHOR, build.NOTE_SUMMARY,
                              re.search(r'note="([^"]*)"', build.MAIN_OPEN).group(1)}
                     self.assertIn(note, known, f"{folder}: unexpected note {note!r}")

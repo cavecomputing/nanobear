@@ -86,7 +86,7 @@ const full: Card = {
 
 for (const file of files) {
   describe(file, () => {
-    const cozy = (JSON.parse(readFileSync(join(ROOT, "presets/cozy", file), "utf8")).content as string)
+    const source = (JSON.parse(readFileSync(join(ROOT, "presets/nanook", file), "utf8")).content as string)
       .replaceAll("{{user}}", "Jo").replaceAll("{{char}}", "Mira");
 
     test("Risu's importer accepts the file and keeps the prompt items", async () => {
@@ -103,7 +103,7 @@ for (const file of files) {
       const text = messages.map((m) => m.content).join("\n=====\n");
       const order = [
         '<system_instructions status="enabled"',
-        cozy.slice(0, 60),
+        source.slice(0, 60),
         "</system_instructions>",
         '<character note="Who Mira is: background, looks and personality.">',
         "Mira runs the lighthouse.",
@@ -125,7 +125,7 @@ for (const file of files) {
         expect(found, `missing or out of order: ${piece}\n\n${text}`).toBeGreaterThanOrEqual(0);
         at = found;
       }
-      expect(text).toContain(cozy);
+      expect(text).toContain(source);
       expect(text).not.toMatch(/\{\{|\}\}|#if|\{slot\}/);
       // Risu sends example dialogue as real chat turns (names removed), just before the history.
       const turns = messages.filter((m) => m.role !== "system").map((m) => `${m.role}: ${m.content}`);
